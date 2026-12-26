@@ -1,0 +1,204 @@
+﻿{
+  "schemaVersion": "1.0",
+  "lastReviewed": "2026-12-26",
+  "models": [
+    {
+      "id": "wan-2-2",
+      "name": "Wan 2.2",
+      "family": "Video Generation",
+      "status": "Installed",
+      "purpose": "Image-to-video and text/image-to-video generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_fun_control_high_noise_14B_fp8_scaled.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_fun_control_low_noise_14B_fp8_scaled.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_fun_control_5B_bf16.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\wan2.2_ti2v_5B_fp16.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\wan2.2_vae.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\wan_2.1_vae.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "loras\\wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "loras\\wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors" }
+      ]
+    },
+    {
+      "id": "ace-step-1-5",
+      "name": "ACE-Step 1.5 XL Turbo",
+      "family": "Music Generation",
+      "status": "Installed",
+      "purpose": "Music generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\acestep_v1.5_xl_turbo_bf16.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "text_encoders\\qwen_0.6b_ace15.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "text_encoders\\qwen_4b_ace15.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\ace_1.5_vae.safetensors" }
+      ]
+    },
+    {
+      "id": "qwen-image-edit-2511",
+      "name": "Qwen Image Edit 2511",
+      "family": "Image Editing",
+      "status": "Installed",
+      "purpose": "Instruction-based image editing",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\qwen_image_edit_2511_fp8mixed.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "text_encoders\\qwen_2.5_vl_7b_fp8_scaled.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\qwen_image_vae.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "loras\\Qwen-Image-Edit-2511-Lightning-4steps-V1.0-bf16.safetensors" }
+      ]
+    },
+    {
+      "id": "z-image-turbo",
+      "name": "Z Image Turbo",
+      "family": "Image Generation",
+      "status": "Installed",
+      "purpose": "Text-to-image generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\z_image_turbo_bf16.safetensors" }
+      ]
+    },
+    {
+      "id": "trellis-2",
+      "name": "Trellis 2",
+      "family": "3D Generation",
+      "status": "Installed",
+      "purpose": "3D asset generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\trellis_2_int8_convrot.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\trellis_2_shape_vae_bf16.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\trellis_2_texture_vae_bf16.safetensors" }
+      ]
+    },
+    {
+      "id": "sam-2-1",
+      "name": "SAM 2.1 Hiera Large",
+      "family": "Segmentation",
+      "status": "Tested",
+      "purpose": "Image segmentation and mask generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "sam2\\sam2.1_hiera_large-fp16.safetensors" }
+      ]
+    },
+    {
+      "id": "dinov3",
+      "name": "DINOv3",
+      "family": "Vision Encoder",
+      "status": "Installed",
+      "purpose": "Visual feature extraction",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "clip_vision\\dino_v3_L_naf_fp32.safetensors" }
+      ]
+    },
+    {
+      "id": "birefnet",
+      "name": "BiRefNet",
+      "family": "Background Removal",
+      "status": "Installed",
+      "purpose": "Foreground and background separation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "background_removal\\birefnet.safetensors" }
+      ]
+    },
+    {
+      "id": "moge-2",
+      "name": "MoGe 2",
+      "family": "Geometry Estimation",
+      "status": "Installed",
+      "purpose": "Monocular geometry estimation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "geometry_estimation\\moge_2_vitl_normal_fp16.safetensors" }
+      ]
+    },
+    {
+      "id": "depth-anything-v2",
+      "name": "Depth Anything V2",
+      "family": "Depth Estimation",
+      "status": "Installed",
+      "purpose": "Monocular depth estimation",
+      "components": [
+        { "storageRoot": "Local", "relativePath": "depthanything\\depth_anything_v2_vitl_fp32.safetensors" }
+      ]
+    },
+    {
+      "id": "chatterbox-classic",
+      "name": "Chatterbox Classic",
+      "family": "Text-to-Speech",
+      "status": "Installed",
+      "purpose": "Speech generation",
+      "components": [
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox\\s3gen.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox\\t3_cfg.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox\\ve.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox\\conds.pt" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox\\tokenizer.json" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\_shared\\s3gen.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\_shared\\ve.safetensors" }
+      ]
+    },
+    {
+      "id": "chatterbox-turbo",
+      "name": "Chatterbox Turbo",
+      "family": "Text-to-Speech",
+      "status": "Installed",
+      "purpose": "Low-latency speech generation",
+      "components": [
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\s3gen.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\s3gen_meanflow.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\t3_turbo_v1.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\ve.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\conds.pt" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\tokenizer_config.json" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\special_tokens_map.json" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\added_tokens.json" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\merges.txt" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\vocab.json" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\chatterbox-turbo\\t3_turbo_v1.yaml" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\_shared\\s3gen.safetensors" },
+        { "storageRoot": "Local", "relativePath": "tts\\chatterbox\\_shared\\ve.safetensors" }
+      ]
+    },
+    {
+      "id": "realesrgan-x4plus",
+      "name": "RealESRGAN x4plus",
+      "family": "Upscaling",
+      "status": "Installed",
+      "purpose": "Image upscaling",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "upscale_models\\RealESRGAN_x4plus.safetensors" }
+      ]
+    },
+    {
+      "id": "flux-2-klein-4b",
+      "name": "FLUX.2 Klein 4B",
+      "family": "Image Generation",
+      "status": "Installed",
+      "purpose": "Image generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\flux-2-klein-4b-fp8.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\flux2-vae.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\ae.safetensors" }
+      ]
+    },
+    {
+      "id": "relayvsr",
+      "name": "RelayVSR",
+      "family": "Video Upscaling",
+      "status": "Installed",
+      "purpose": "Video super-resolution",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\relayvsr_x2_lightx2v_int8_convrot.safetensors" },
+        { "storageRoot": "Shared", "relativePath": "vae\\relayvsr_flash_vae_x2_fp32.safetensors" }
+      ]
+    },
+    {
+      "id": "pixal3d",
+      "name": "Pixal3D",
+      "family": "3D Generation",
+      "status": "Installed",
+      "purpose": "3D asset generation",
+      "components": [
+        { "storageRoot": "Shared", "relativePath": "diffusion_models\\pixal3d_int8_convrot.safetensors" }
+      ]
+    }
+  ]
+}
