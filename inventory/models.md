@@ -1,6 +1,7 @@
 # ComfyUI Model Inventory
 
 **Last audited:** 2026-12-26  
+**Scanner:** Inventory-Models.ps1 v1.1  
 **Model storage:** Shared and local ComfyUI model directories.
 
 ## 1. Storage Locations
@@ -10,9 +11,32 @@
 | Shared models | `D:\Comfy-Desktop\ComfyUI-Shared\models` |
 | Local models | `D:\Comfy-Desktop\ComfyUI-Installs\ComfyUI\ComfyUI\models` |
 
-The shared directory contains the majority of the diffusion models and supporting components. Some model families, including Chatterbox and Depth Anything V2, use the local ComfyUI model directory.
+The shared directory contains the majority of the diffusion models and supporting components. Chatterbox and Depth Anything V2 use the local ComfyUI model directory.
 
-## 2. Main Diffusion Models
+## 2. Automated Inventory Summary
+
+The read-only v1.1 scanner found **120 files** occupying **181.32 GB** across the shared and local model roots.
+
+| Storage root | Files | Size |
+|---|---:|---:|
+| Shared | 39 | 172.34 GB |
+| Local | 81 | 8.98 GB |
+| **Total** | **120** | **181.32 GB** |
+
+| Scanner classification | Files | Meaning |
+|---|---:|---|
+| ModelWeight | 45 | Weight artifacts, including model components, LoRAs, VAEs and encoders |
+| SupportingAsset | 9 | Tokenizers and related runtime/configuration assets |
+| Configuration | 11 | Files under the ComfyUI configs directory |
+| CacheMetadata | 30 | Hugging Face cache and metadata files |
+| Placeholder | 25 | Zero-byte ComfyUI folder placeholder files |
+| **Total** | **120** | |
+
+**Classification note:** `ModelWeight` means a file is a model-weight artifact based on its extension and scanner rules. It does not imply that every file is an independent or standalone model. A number of these files are architecture components such as text encoders, VAEs, LoRAs, and speech-model subcomponents. The scanner preserves every file and its relative path; it does not merge entries based on matching filenames.
+
+The timestamped CSV and Markdown scan reports are generated locally under `reports/inventory/`. They are audit outputs, not model assets.
+
+## 3. Main Diffusion Models
 
 **Location:** Shared `models\diffusion_models`
 
@@ -21,7 +45,7 @@ The shared directory contains the majority of the diffusion models and supportin
 | `z_image_turbo_bf16.safetensors` | Z-Image Turbo |
 | `flux-2-klein-4b-fp8.safetensors` | FLUX.2 Klein 4B |
 | `qwen_image_edit_2511_fp8mixed.safetensors` | Qwen Image Edit 2511 |
-| `ace_step_v1.5_xl_turbo_bf16.safetensors` | ACE-Step 1.5 XL Turbo |
+| `acestep_v1.5_xl_turbo_bf16.safetensors` | ACE-Step 1.5 XL Turbo |
 | `wan2.2_ti2v_5B_fp16.safetensors` | Wan 2.2 TI2V 5B |
 | `wan2.2_i2v_high_noise_14B_fp8_scaled.safetensors` | Wan 2.2 I2V 14B High Noise |
 | `wan2.2_i2v_low_noise_14B_fp8_scaled.safetensors` | Wan 2.2 I2V 14B Low Noise |
@@ -32,7 +56,7 @@ The shared directory contains the majority of the diffusion models and supportin
 | `pixal3d_int8_convrot.safetensors` | Pixal3D |
 | `relayvsr_x2_lightx2v_int8_convrot.safetensors` | RelayVSR X2 |
 
-## 3. LoRAs
+## 4. LoRAs
 
 **Location:** Shared `models\loras`
 
@@ -42,7 +66,7 @@ The shared directory contains the majority of the diffusion models and supportin
 | `wan2.2_i2v_lightx2v_4steps_lora_v1_high_noise.safetensors` | Wan 2.2 I2V High Noise |
 | `wan2.2_i2v_lightx2v_4steps_lora_v1_low_noise.safetensors` | Wan 2.2 I2V Low Noise |
 
-## 4. Text Encoders
+## 5. Text Encoders
 
 **Location:** Shared `models\text_encoders`
 
@@ -56,7 +80,7 @@ The shared directory contains the majority of the diffusion models and supportin
 
 These files are supporting components used by compatible model architectures and workflows. They are not independent image or video generation models.
 
-## 5. VAE Components
+## 6. VAE Components
 
 **Location:** Shared `models\vae`
 
@@ -72,7 +96,7 @@ These files are supporting components used by compatible model architectures and
 | `wan_2.1_vae.safetensors` |
 | `wan2.2_vae.safetensors` |
 
-## 6. Segmentation and Vision Components
+## 7. Segmentation, Vision, Geometry and Background Removal
 
 **Shared model directory**
 
@@ -89,45 +113,43 @@ These files are supporting components used by compatible model architectures and
 |---|---|---|
 | `depthanything` | `depth_anything_v2_vitl_fp32.safetensors` | Depth Anything V2 ViT-L FP32 |
 
-**Important correction:** The installed Depth Anything V2 model is ViT-L FP32, not the Small variant previously mentioned in the initial inventory.
+The installed Depth Anything V2 artifact is ViT-L FP32, not the Small variant mentioned in the initial inventory.
 
-## 7. Audio and Speech Models
+## 8. Audio and Speech Models
 
-### Chatterbox
+### Chatterbox Classic
 
-**Location:** Local `models\tts`
+**Location:** Local `models\tts\chatterbox\`
 
-Two Chatterbox variants are present:
+| Relative path | File | Size |
+|---|---|---:|
+| `tts\chatterbox\_shared\` | `s3gen.safetensors` | 1007.54 MB |
+| `tts\chatterbox\_shared\` | `ve.safetensors` | 5.43 MB |
+| `tts\chatterbox\chatterbox\` | `s3gen.safetensors` | 1007.54 MB |
+| `tts\chatterbox\chatterbox\` | `t3_cfg.safetensors` | 2031 MB |
+| `tts\chatterbox\chatterbox\` | `ve.safetensors` | 5.43 MB |
+| `tts\chatterbox\chatterbox\` | `conds.pt` | 0.10 MB |
+| `tts\chatterbox\chatterbox\` | `tokenizer.json` | 0.02 MB |
 
-- Chatterbox Classic
-- Chatterbox Turbo
+### Chatterbox Turbo
 
-The Classic assets include:
+**Location:** Local `models\tts\chatterbox-turbo\`
 
-| File | Location |
-|---|---|
-| `s3gen.safetensors` | `tts\chatterbox\` |
-| `ve.safetensors` | `tts\chatterbox\` |
-| `conds.pt` | `tts\chatterbox\` |
-| `t3_cfg.safetensors` | `tts\chatterbox\` |
-| `tokenizer.json` | `tts\chatterbox\` |
-| `s3gen.safetensors` | `tts\_shared\` |
-| `ve.safetensors` | `tts\_shared\` |
+| Relative path | File | Size |
+|---|---|---:|
+| `tts\chatterbox\chatterbox-turbo\` | `s3gen.safetensors` | 1007.54 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `s3gen_meanflow.safetensors` | 1015.54 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `t3_turbo_v1.safetensors` | 1826.74 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `ve.safetensors` | 5.43 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `conds.pt` | 0.16 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `t3_turbo_v1.yaml` | 0.01 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `added_tokens.json` | 0 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `special_tokens_map.json` | 0 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `tokenizer_config.json` | 0 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `merges.txt` | 0.44 MB |
+| `tts\chatterbox\chatterbox-turbo\` | `vocab.json` | 0.95 MB |
 
-The Turbo assets include:
-
-- `s3gen.safetensors`
-- `s3gen_meanflow.safetensors`
-- `t3_turbo_v1.safetensors`
-- `t3_turbo_v1.yaml`
-- `conds.pt`
-- `ve.safetensors`
-- `added_tokens.json`
-- `merges.txt`
-- `tokenizer_config.json`
-- `vocab.json`
-
-**Note:** Some Chatterbox files are duplicated between the shared and Classic directories. The inventory records their locations without assuming that the copies are interchangeable.
+The repeated filenames in these tables are separate file entries at separate paths. The inventory does not assume that similarly named files are interchangeable or remove them as duplicates.
 
 ### Kokoro
 
@@ -140,7 +162,7 @@ The Turbo assets include:
 
 These are runtime assets installed alongside the Kokoro custom node, not files in the standard model directory.
 
-## 8. Upscaling
+## 9. Upscaling
 
 **Location:** Shared `models\upscale_models`
 
@@ -148,7 +170,7 @@ These are runtime assets installed alongside the Kokoro custom node, not files i
 |---|---|
 | `RealESRGAN_x4plus.safetensors` | RealESRGAN x4 Plus |
 
-## 9. Model Inventory Status
+## 10. Model Inventory Status
 
 The following distinctions must be maintained in future reports:
 
@@ -162,13 +184,13 @@ The following distinctions must be maintained in future reports:
 
 ### Current evidence
 
-- Model files listed in this document were found in the audited storage locations.
+- The scanner confirmed the listed model-weight and supporting-asset files are present in the audited storage locations.
 - SAM 2.1 has been tested successfully, including mask output.
 - Chatterbox, Kokoro, and Depth Anything V2 custom nodes appeared in the startup log.
-- Presence of a model file does not establish that its workflow has been tested.
-- The remaining model families should be marked as installed or verified according to file and configuration evidence, not automatically marked as tested.
+- The presence of model files does not establish that their workflows have been tested.
+- Other model families should be marked as installed or verified according to file and configuration evidence, not automatically marked as tested.
 
-## 10. GitHub Storage Policy
+## 11. GitHub Storage Policy
 
 **Do not upload model weights or runtime assets to this repository.**
 
@@ -179,22 +201,23 @@ The repository should contain:
 - File sizes and formats.
 - Precision and quantization information when reliably identified.
 - Source URLs and download references.
-- Checksums for integrity verification.
+- Checksums for integrity verification where appropriate.
 - Installation and testing status.
 - Workflow documentation and compatibility notes.
 
 Actual model weights, large binary assets, generated images, and generated videos remain on the workstation or their designated storage locations.
 
-## 11. Future Automation Requirements
+## 12. Inventory Automation Requirements
 
 The automated inventory system should:
 
 1. Scan both shared and local model directories.
-2. Detect model files by extension and directory.
+2. Detect files by extension and directory.
 3. Record file name, relative path, size, and last-modified date.
-4. Calculate SHA-256 checksums where appropriate.
-5. Identify model families and supporting components.
+4. Calculate SHA-256 checksums only when appropriate; avoid unnecessary hashing of very large files during routine scans.
+5. Identify model families and supporting components without treating every weight file as a standalone model.
 6. Record precision or quantization from filenames when explicitly indicated.
 7. Detect new, removed, or changed files between audits.
 8. Generate Markdown and CSV inventories.
-9. Preserve separate installation and workflow-testing statuses.
+9. Preserve separate installation, verification, and workflow-testing statuses.
+10. Keep model weights and runtime binaries out of Git.
