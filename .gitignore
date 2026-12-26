@@ -1,0 +1,76 @@
+# Model weights and checkpoints
+*.safetensors
+*.sft
+*.ckpt
+*.pt
+*.pth
+*.bin
+*.gguf
+*.onnx
+*.engine
+*. TensorRT
+*.model
+
+# Generated media and large outputs
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.wav
+*.mp3
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.exr
+*.tif
+*.tiff
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# ComfyUI runtime data and caches
+ComfyUI/temp/
+ComfyUI/output/
+ComfyUI/input/
+ComfyUI/user/default/workflows/
+temp/
+tmp/
+cache/
+.cache/
+models/
+checkpoints/
+loras/
+vae/
+controlnet/
+upscale_models/
+
+# Logs and local reports that may contain machine-specific details
+*.log
+*.tmp
+*.bak
+*.old
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*_secret*
+*_credentials*
+
+# Operating-system and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
